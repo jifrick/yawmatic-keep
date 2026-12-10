@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import {
   AlertTriangle,
+  ArrowUpRight,
   Bell,
   BellRing,
   Camera,
@@ -23,7 +24,6 @@ import {
   Settings,
   Share2,
   Shield,
-  ShieldCheck,
   Sparkles,
   Upload,
   Wifi,
@@ -82,6 +82,7 @@ import { OnboardingModal } from "@/components/OnboardingModal";
 import { PinLockScreen } from "@/components/PinLockScreen";
 import { SettingsSheet } from "@/components/SettingsSheet";
 import { UploadConfirmModal } from "@/components/UploadConfirmModal";
+import { YawmaticBrandMark } from "@/components/YawmaticBrandMark";
 
 interface BeforeInstallPromptEvent extends Event {
   prompt: () => Promise<void>;
@@ -330,7 +331,7 @@ export function VaultDashboard() {
     await deleteSyncedDocumentMetadata(id);
     const updatedDocs = await listVaultDocuments();
     setDocuments(updatedDocs);
-    showToast("Document removed from local vault.");
+    showToast("Document removed from device.");
   };
 
   const handleUpdateQuickPin = async (
@@ -376,7 +377,7 @@ export function VaultDashboard() {
     if (!supabase) return;
     await supabase.auth.signOut();
     setUserEmail(null);
-    showToast("Signed out. Local vault remains active offline.");
+    showToast("Signed out. Local Keep remains active offline.");
   };
 
   const handleLoadDemoDocs = async () => {
@@ -406,7 +407,7 @@ export function VaultDashboard() {
         createdAt: now,
         updatedAt: now,
         fileBlob: makeSampleBlob(
-          "YAWMATIC DEMO — MOTOR INSURANCE",
+          "YAWMATIC KEEP DEMO — MOTOR INSURANCE",
           `Vehicle: Honda Activa 6G (KA01AB1234)\nValid Upto: ${plus2Days}\nThird-Party & Own Damage Active`
         ),
       },
@@ -426,7 +427,7 @@ export function VaultDashboard() {
         createdAt: now,
         updatedAt: now,
         fileBlob: makeSampleBlob(
-          "YAWMATIC DEMO — REGISTRATION CERTIFICATE",
+          "YAWMATIC KEEP DEMO — REGISTRATION CERTIFICATE",
           `Regn No: KA01AB1234\nOwner: Demo Rider\nValid Till: ${plus180Days}`
         ),
       },
@@ -446,7 +447,7 @@ export function VaultDashboard() {
         createdAt: now,
         updatedAt: now,
         fileBlob: makeSampleBlob(
-          "YAWMATIC DEMO — WARRANTY CARD",
+          "YAWMATIC KEEP DEMO — WARRANTY CARD",
           `Device: Ultrabook Pro 14\nWarranty Expires: ${plus6Days}`
         ),
       },
@@ -459,7 +460,6 @@ export function VaultDashboard() {
     showToast("Loaded sample checkpoint & expiring documents.");
   };
 
-  // Urgent / Expiring Soon documents (expired or expiring within 14 days)
   const urgentDocuments = useMemo(() => {
     return documents
       .filter((doc) => {
@@ -473,14 +473,12 @@ export function VaultDashboard() {
       });
   }, [documents]);
 
-  // Scheduled reminders sorted by earliest expiry
   const scheduledDocs = useMemo(() => {
     return documents
       .filter((d) => Boolean(d.expiryDate))
       .sort((a, b) => (a.expiryDate || "").localeCompare(b.expiryDate || ""));
   }, [documents]);
 
-  // Filtered list by category & instant search
   const filteredDocuments = useMemo(() => {
     const q = searchQuery.trim().toLowerCase();
     return documents.filter((doc) => {
@@ -547,47 +545,50 @@ export function VaultDashboard() {
         className="hidden"
       />
 
-      {/* Sticky Brand Header */}
-      <header className="sticky top-0 z-20 border-b border-slate-200/80 bg-white/90 backdrop-blur-lg dark:border-slate-800/80 dark:bg-[#090D16]/90 pt-safe">
-        <div className="mx-auto flex max-w-3xl items-center justify-between px-4 py-3">
-          <div className="flex items-center gap-2.5">
-            <div className="flex h-10 w-10 items-center justify-center rounded-2xl bg-gradient-to-br from-sky-500 to-indigo-600 text-white shadow-md shadow-sky-500/25">
-              <ShieldCheck className="h-5 w-5" />
-            </div>
-            <div>
-              <div className="flex items-center gap-2">
-                <span className="text-base font-extrabold tracking-tight">
-                  {t.brandTitle}
-                </span>
-                <span className="rounded-md bg-sky-500/15 px-1.5 py-0.5 text-[10px] font-bold uppercase tracking-wider text-sky-600 dark:text-sky-400">
-                  Keep
-                </span>
-              </div>
-              <div className="flex items-center gap-1.5 text-[11px] text-slate-500 dark:text-slate-400">
-                {isOnline ? (
-                  <>
-                    <Wifi className="h-3 w-3 text-emerald-500" />
-                    <span>{t.brandSubOnline}</span>
-                  </>
-                ) : (
-                  <>
-                    <WifiOff className="h-3 w-3 text-amber-500" />
-                    <span>{t.brandSubOffline}</span>
-                  </>
-                )}
-              </div>
+      {/* Official YAWMATIC Dark Header (#0F0F10) */}
+      <header className="sticky top-0 z-20 border-b border-white/10 bg-[#0F0F10]/95 text-[#F2F2F2] backdrop-blur-lg pt-safe">
+        <div className="mx-auto flex max-w-4xl items-center justify-between gap-3 px-4 py-3 sm:px-6">
+          <div className="flex items-center gap-3 min-w-0">
+            <button
+              type="button"
+              onClick={() => setActiveTab("vault")}
+              className="shrink-0 text-left"
+            >
+              <YawmaticBrandMark />
+            </button>
+            <div className="hidden sm:flex items-center gap-1.5 rounded-full border border-white/10 bg-white/[0.04] px-2.5 py-1 text-[11px] font-medium text-[#BFC2C7]">
+              {isOnline ? (
+                <>
+                  <Wifi className="h-3 w-3 text-emerald-400" />
+                  <span>{t.brandSubOnline}</span>
+                </>
+              ) : (
+                <>
+                  <WifiOff className="h-3 w-3 text-[#FF5A1F]" />
+                  <span>{t.brandSubOffline}</span>
+                </>
+              )}
             </div>
           </div>
 
-          <div className="flex items-center gap-1.5">
-            {/* Bilingual EN / മലയാളം Toggle */}
+          <div className="flex shrink-0 items-center gap-2">
+            <a
+              href="https://www.yawmatic.online/work"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="hidden md:inline-flex h-9 items-center gap-1.5 rounded-full border border-white/15 px-3.5 text-xs font-bold text-[#F2F2F2] transition hover:border-[#FF5A1F]/50"
+            >
+              <span>by Yawmatic</span>
+              <ArrowUpRight className="h-3.5 w-3.5 text-[#FF5A1F]" />
+            </a>
+
             <button
               type="button"
               onClick={() => handleChangeLang(lang === "en" ? "ml" : "en")}
               aria-label="Toggle language between English and Malayalam"
-              className="inline-flex h-9 items-center gap-1 rounded-xl bg-slate-100 px-2.5 text-xs font-bold text-slate-700 hover:bg-slate-200 dark:bg-slate-800 dark:text-slate-200"
+              className="inline-flex h-9 items-center gap-1.5 rounded-xl border border-white/15 bg-white/[0.04] px-3 text-xs font-bold text-[#F2F2F2] transition hover:border-[#FF5A1F]/50"
             >
-              <Languages className="h-3.5 w-3.5 text-sky-500" />
+              <Languages className="h-3.5 w-3.5 text-[#FF5A1F]" />
               <span>{lang === "en" ? "മലയാളം" : "EN"}</span>
             </button>
 
@@ -595,18 +596,19 @@ export function VaultDashboard() {
               <button
                 type="button"
                 onClick={() => setLocked(true)}
-                aria-label="Lock Vault"
-                title="Lock Vault"
-                className="flex h-9 w-9 items-center justify-center rounded-xl bg-slate-100 text-slate-700 hover:bg-slate-200 dark:bg-slate-800 dark:text-slate-200"
+                aria-label="Lock Keep"
+                title="Lock Keep"
+                className="flex h-9 w-9 items-center justify-center rounded-xl border border-white/15 bg-white/[0.04] text-[#F2F2F2] transition hover:border-[#FF5A1F]/50"
               >
                 <Lock className="h-4 w-4" />
               </button>
             )}
+
             <button
               type="button"
               onClick={() => setSettingsOpen(true)}
               aria-label="Open settings"
-              className="flex h-9 w-9 items-center justify-center rounded-xl bg-slate-100 text-slate-700 hover:bg-slate-200 dark:bg-slate-800 dark:text-slate-200"
+              className="flex h-9 w-9 items-center justify-center rounded-xl border border-white/15 bg-white/[0.04] text-[#F2F2F2] transition hover:border-[#FF5A1F]/50"
             >
               <Settings className="h-4 w-4" />
             </button>
@@ -614,23 +616,63 @@ export function VaultDashboard() {
         </div>
       </header>
 
-      <main className="mx-auto max-w-3xl space-y-6 px-4 pt-4">
+      {/* Yawmatic Editorial Hero Strip */}
+      <section className="border-b border-white/10 bg-[#0F0F10] text-[#F2F2F2]">
+        <div className="mx-auto max-w-4xl px-4 py-6 sm:px-6 sm:py-7">
+          <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
+            <div className="min-w-0">
+              <div className="flex items-center gap-2.5 text-[10px] font-extrabold uppercase tracking-[0.16em] text-[#FF5A1F]">
+                <span className="yawmatic-spark" aria-hidden="true" />
+                <span>A FREE TOOL BY YAWMATIC • PRIVATE BY DESIGN</span>
+              </div>
+              <h1 className="font-display mt-2.5 text-2xl font-extrabold leading-[1.1] tracking-[-0.04em] sm:text-3xl">
+                Keep every document{" "}
+                <span className="text-[#FF5A1F]">ready.</span>
+              </h1>
+              <p className="mt-1.5 max-w-xl text-xs leading-relaxed text-[#BFC2C7] sm:text-sm">
+                01 On-device PDF &amp; OCR · 02 AI expiry alerts (7d, 3d, 1d) · 03 1-tap checkpoint sharing.
+              </p>
+            </div>
+
+            <div className="flex shrink-0 items-center gap-2">
+              <button
+                type="button"
+                onClick={() => cameraInputRef.current?.click()}
+                className="inline-flex h-10 items-center gap-1.5 rounded-xl border border-white/15 bg-white/[0.05] px-3.5 text-xs font-bold text-[#F2F2F2] transition hover:border-[#FF5A1F]/50"
+              >
+                <Camera className="h-4 w-4 text-[#FF5A1F]" />
+                <span>{t.cameraButton}</span>
+              </button>
+              <button
+                type="button"
+                onClick={() => fileInputRef.current?.click()}
+                className="inline-flex h-10 items-center gap-1.5 rounded-xl bg-[#FF5A1F] px-4 text-xs font-extrabold text-[#161311] shadow-[0_10px_24px_rgba(255,90,31,0.28)] transition hover:bg-[#FF7548]"
+              >
+                <Upload className="h-4 w-4" />
+                <span>{t.uploadButton}</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <main className="mx-auto max-w-4xl space-y-7 px-4 pt-6 sm:px-6">
         {/* Toast notification banner */}
         {toast && (
-          <div className="flex items-center gap-2 rounded-2xl border border-sky-200 bg-sky-50 px-4 py-2.5 text-xs font-semibold text-sky-800 shadow-sm dark:border-sky-900/60 dark:bg-sky-950/60 dark:text-sky-200">
-            <CheckCircle2 className="h-4 w-4 shrink-0 text-sky-500" />
+          <div className="flex items-center gap-2.5 rounded-xl border border-[#FF5A1F]/35 bg-[#FF5A1F]/10 px-4 py-3 text-xs font-semibold text-[#171718] dark:text-[#F2F2F2]">
+            <CheckCircle2 className="h-4 w-4 shrink-0 text-[#FF5A1F]" />
             <span>{toast}</span>
           </div>
         )}
 
         {/* PWA Install App Banner */}
         {!installDismissed && (installPrompt || showIosInstallHint) && (
-          <div className="flex items-center justify-between gap-3 rounded-2xl border border-indigo-200/80 bg-gradient-to-r from-indigo-500/10 via-sky-500/10 to-transparent px-4 py-3 dark:border-indigo-900/60">
+          <div className="flex items-center justify-between gap-3 rounded-xl border border-[#FF5A1F]/30 bg-[#FF5A1F]/10 px-4 py-3">
             <div className="min-w-0">
-              <p className="text-xs font-extrabold text-slate-900 dark:text-white">
+              <p className="font-display text-xs font-extrabold text-[#171718] dark:text-[#F2F2F2]">
                 {t.installTitle}
               </p>
-              <p className="text-[11px] text-slate-600 dark:text-slate-300">
+              <p className="mt-0.5 text-[11px] text-[#6B6864] dark:text-[#BFC2C7]">
                 {installPrompt ? t.installSubtitle : t.installIosHint}
               </p>
             </div>
@@ -639,7 +681,7 @@ export function VaultDashboard() {
                 <button
                   type="button"
                   onClick={handleInstallApp}
-                  className="inline-flex items-center gap-1 rounded-xl bg-indigo-600 px-3 py-1.5 text-xs font-bold text-white shadow-sm hover:bg-indigo-500"
+                  className="inline-flex h-8 items-center gap-1.5 rounded-lg bg-[#FF5A1F] px-3 text-xs font-extrabold text-[#161311] hover:bg-[#FF7548]"
                 >
                   <Download className="h-3.5 w-3.5" />
                   {t.installButton}
@@ -648,7 +690,7 @@ export function VaultDashboard() {
               <button
                 type="button"
                 onClick={() => setInstallDismissed(true)}
-                className="text-[11px] font-semibold text-slate-400 hover:text-slate-600"
+                className="px-1.5 text-xs font-bold text-[#6B6864] hover:text-[#FF5A1F] dark:text-[#BFC2C7]"
               >
                 ✕
               </button>
@@ -660,23 +702,23 @@ export function VaultDashboard() {
           <>
             {/* 1. TOP SECTION: Expiring Soon Urgent Alert Cards */}
             <section aria-labelledby="expiring-soon-heading">
-              <div className="mb-2.5 flex items-center justify-between">
+              <div className="mb-3 flex items-center justify-between gap-2">
                 <h2
                   id="expiring-soon-heading"
-                  className="flex items-center gap-1.5 text-xs font-extrabold uppercase tracking-wider text-slate-500 dark:text-slate-400"
+                  className="flex items-center gap-2 text-[11px] font-extrabold uppercase tracking-[0.14em] text-[#6B6864] dark:text-[#BFC2C7]"
                 >
-                  <AlertTriangle className="h-3.5 w-3.5 text-amber-500" />
-                  {t.expiringSoon}
+                  <AlertTriangle className="h-3.5 w-3.5 text-[#FF5A1F]" />
+                  <span>{t.expiringSoon}</span>
                 </h2>
                 {urgentDocuments.length > 0 && (
-                  <span className="rounded-full bg-rose-500/15 px-2 py-0.5 text-[11px] font-bold text-rose-600 dark:text-rose-400">
+                  <span className="rounded-full bg-[#FF5A1F]/15 px-2.5 py-0.5 text-[11px] font-extrabold text-[#FF5A1F]">
                     {urgentDocuments.length} {t.urgentBadge}
                   </span>
                 )}
               </div>
 
               {urgentDocuments.length > 0 ? (
-                <div className="flex gap-3 overflow-x-auto pb-1 no-scrollbar">
+                <div className="flex gap-3.5 overflow-x-auto pb-1 no-scrollbar">
                   {urgentDocuments.map((doc) => {
                     const urgency = getUrgencyLevel(doc.expiryDate);
                     const isRed =
@@ -686,46 +728,50 @@ export function VaultDashboard() {
                     return (
                       <div
                         key={doc.id}
-                        className={`min-w-[260px] max-w-[285px] shrink-0 rounded-2xl border p-4 shadow-sm transition ${
+                        className={`yawmatic-card-glow flex min-h-[158px] w-[276px] shrink-0 flex-col justify-between rounded-xl border p-4 transition ${
                           isRed
-                            ? "border-rose-300/80 bg-gradient-to-br from-rose-50 to-white dark:border-rose-900/70 dark:from-rose-950/40 dark:to-slate-900"
-                            : "border-amber-300/80 bg-gradient-to-br from-amber-50 to-white dark:border-amber-900/70 dark:from-amber-950/35 dark:to-slate-900"
+                            ? "border-rose-500/40 bg-white dark:border-rose-500/35 dark:bg-[#161618]"
+                            : "border-[#FF5A1F]/35 bg-white dark:border-[#FF5A1F]/30 dark:bg-[#161618]"
                         }`}
                       >
-                        <div className="flex items-start justify-between gap-2">
-                          <span
-                            className={`inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 text-[11px] font-bold ${
-                              isRed
-                                ? "bg-rose-500 text-white"
-                                : "bg-amber-500 text-slate-950"
-                            }`}
-                          >
-                            <Bell className="h-3 w-3" />
-                            {formatCountdownLabel(doc.expiryDate)}
-                          </span>
-                          <span className="text-[11px] font-medium text-slate-500 dark:text-slate-400">
-                            {formatReadableDate(doc.expiryDate)}
-                          </span>
-                        </div>
+                        <div>
+                          <div className="flex items-center justify-between gap-2">
+                            <span
+                              className={`inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 text-[11px] font-extrabold ${
+                                isRed
+                                  ? "bg-rose-500 text-white"
+                                  : "bg-[#FF5A1F] text-[#161311]"
+                              }`}
+                            >
+                              <Bell className="h-3 w-3 shrink-0" />
+                              <span className="truncate">
+                                {formatCountdownLabel(doc.expiryDate)}
+                              </span>
+                            </span>
+                            <span className="shrink-0 text-[11px] font-semibold text-[#6B6864] dark:text-[#BFC2C7]">
+                              {formatReadableDate(doc.expiryDate)}
+                            </span>
+                          </div>
 
-                        <button
-                          type="button"
-                          onClick={() => setViewingDoc(doc)}
-                          className="mt-2.5 block w-full text-left"
-                        >
-                          <h3 className="truncate text-sm font-bold">
-                            {doc.title}
-                          </h3>
-                          <p className="text-xs text-slate-500 dark:text-slate-400">
-                            {t.categories[doc.category]}
-                          </p>
-                        </button>
-
-                        <div className="mt-3 flex items-center gap-2">
                           <button
                             type="button"
                             onClick={() => setViewingDoc(doc)}
-                            className="rounded-xl bg-slate-900/5 px-3 py-1.5 text-xs font-semibold hover:bg-slate-900/10 dark:bg-white/10 dark:hover:bg-white/15"
+                            className="mt-3 block w-full text-left"
+                          >
+                            <h3 className="font-display truncate text-sm font-extrabold tracking-tight">
+                              {doc.title}
+                            </h3>
+                            <p className="mt-0.5 truncate text-xs text-[#6B6864] dark:text-[#BFC2C7]">
+                              {t.categories[doc.category]}
+                            </p>
+                          </button>
+                        </div>
+
+                        <div className="mt-3 flex items-center justify-between gap-2 border-t border-[#E6E3DD] pt-3 dark:border-white/10">
+                          <button
+                            type="button"
+                            onClick={() => setViewingDoc(doc)}
+                            className="rounded-lg border border-[#E6E3DD] px-3 py-1.5 text-xs font-bold transition hover:border-[#FF5A1F]/40 dark:border-white/15"
                           >
                             {t.viewButton}
                           </button>
@@ -734,9 +780,9 @@ export function VaultDashboard() {
                               href={renewCta.url}
                               target="_blank"
                               rel="noopener noreferrer"
-                              className="ml-auto inline-flex items-center gap-1 rounded-xl bg-gradient-to-r from-amber-500 to-rose-500 px-3 py-1.5 text-xs font-bold text-white shadow-sm"
+                              className="inline-flex items-center gap-1 rounded-lg bg-[#FF5A1F] px-3 py-1.5 text-xs font-extrabold text-[#161311] transition hover:bg-[#FF7548]"
                             >
-                              {t.renewInstantly}
+                              <span>{t.renewInstantly}</span>
                               <ExternalLink className="h-3 w-3" />
                             </a>
                           )}
@@ -746,10 +792,10 @@ export function VaultDashboard() {
                   })}
                 </div>
               ) : (
-                <div className="flex items-center justify-between rounded-2xl border border-emerald-200/70 bg-emerald-50/70 px-4 py-3 text-xs dark:border-emerald-900/50 dark:bg-emerald-950/30">
-                  <div className="flex items-center gap-2.5">
-                    <CheckCircle2 className="h-4 w-4 text-emerald-500" />
-                    <span className="font-medium text-emerald-800 dark:text-emerald-200">
+                <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-[#E6E3DD] bg-white px-4 py-3.5 text-xs dark:border-white/10 dark:bg-[#161618]">
+                  <div className="flex items-center gap-2.5 min-w-0">
+                    <CheckCircle2 className="h-4 w-4 shrink-0 text-emerald-500" />
+                    <span className="font-medium text-[#171718] dark:text-[#F2F2F2]">
                       {t.allClear}
                     </span>
                   </div>
@@ -757,7 +803,7 @@ export function VaultDashboard() {
                     <button
                       type="button"
                       onClick={handleLoadDemoDocs}
-                      className="shrink-0 font-bold text-sky-600 hover:underline dark:text-sky-400"
+                      className="shrink-0 font-extrabold text-[#FF5A1F] hover:underline"
                     >
                       {t.tryDemo}
                     </button>
@@ -768,20 +814,20 @@ export function VaultDashboard() {
 
             {/* 2. QUICK-PIN BAR: Checkpoint Quick Access */}
             <section aria-labelledby="checkpoint-heading">
-              <div className="mb-2.5 flex items-center justify-between">
+              <div className="mb-3 flex items-center justify-between gap-2">
                 <h2
                   id="checkpoint-heading"
-                  className="flex items-center gap-1.5 text-xs font-extrabold uppercase tracking-wider text-slate-500 dark:text-slate-400"
+                  className="flex items-center gap-2 text-[11px] font-extrabold uppercase tracking-[0.14em] text-[#6B6864] dark:text-[#BFC2C7]"
                 >
-                  <Shield className="h-3.5 w-3.5 text-sky-500" />
-                  {t.checkpointTitle}
+                  <Shield className="h-3.5 w-3.5 text-[#FF5A1F]" />
+                  <span>{t.checkpointTitle}</span>
                 </h2>
-                <span className="text-[11px] text-slate-400">
+                <span className="text-[11px] font-medium text-[#6B6864] dark:text-[#BFC2C7]">
                   {t.oneTapShare}
                 </span>
               </div>
 
-              <div className="grid grid-cols-3 gap-2.5">
+              <div className="grid grid-cols-3 gap-3 items-stretch">
                 {QUICK_PIN_SLOTS.map(({ slot, label, subtitle }) => {
                   const pinnedDoc = documents.find(
                     (d) => d.quickPinSlot === slot
@@ -793,10 +839,10 @@ export function VaultDashboard() {
                   return (
                     <div
                       key={slot}
-                      className={`relative rounded-2xl border p-3 transition ${
+                      className={`flex h-full flex-col justify-between rounded-xl border p-3.5 transition ${
                         pinnedDoc
-                          ? "border-sky-200 bg-white shadow-xs dark:border-sky-900/60 dark:bg-slate-900"
-                          : "border-dashed border-slate-300 bg-slate-100/60 dark:border-slate-700 dark:bg-slate-900/40"
+                          ? "yawmatic-card-glow border-[#E6E3DD] bg-white hover:border-[#FF5A1F]/40 dark:border-white/10 dark:bg-[#161618]"
+                          : "border-dashed border-[#D3D0CB] bg-white/50 hover:border-[#FF5A1F]/40 dark:border-white/15 dark:bg-[#161618]/50"
                       }`}
                     >
                       <button
@@ -808,46 +854,50 @@ export function VaultDashboard() {
                         }
                         className="w-full text-left"
                       >
-                        <div className="flex items-center justify-between">
-                          <span className="text-xs font-extrabold tracking-tight text-sky-600 dark:text-sky-400">
+                        <div className="flex items-center justify-between gap-1">
+                          <span className="text-[11px] font-extrabold uppercase tracking-[0.12em] text-[#FF5A1F]">
                             {label}
                           </span>
                           {pinnedDoc ? (
                             <span
-                              className={`h-2 w-2 rounded-full ${
+                              className={`h-2 w-2 shrink-0 rounded-full ${
                                 urgency === "expired" || urgency === "critical"
                                   ? "bg-rose-500"
                                   : urgency === "warning"
-                                    ? "bg-amber-500"
+                                    ? "bg-[#FF5A1F]"
                                     : "bg-emerald-500"
                               }`}
                             />
                           ) : (
-                            <Plus className="h-3.5 w-3.5 text-slate-400" />
+                            <Plus className="h-3.5 w-3.5 shrink-0 text-[#6B6864] dark:text-[#BFC2C7]" />
                           )}
                         </div>
-                        <p className="mt-1 truncate text-[11px] font-semibold">
+                        <p className="font-display mt-1.5 truncate text-xs font-bold">
                           {pinnedDoc
                             ? pinnedDoc.title
                             : `${t.pinSlotPrefix} ${label}`}
                         </p>
-                        <p className="truncate text-[10px] text-slate-500 dark:text-slate-400">
+                        <p className="mt-0.5 truncate text-[10px] text-[#6B6864] dark:text-[#BFC2C7]">
                           {pinnedDoc
                             ? formatReadableDate(pinnedDoc.expiryDate)
                             : subtitle}
                         </p>
                       </button>
 
-                      {pinnedDoc && (
+                      {pinnedDoc ? (
                         <button
                           type="button"
                           onClick={() => shareVaultDocument(pinnedDoc, "native")}
                           aria-label={`Quick share ${label}`}
-                          className="mt-2 flex w-full items-center justify-center gap-1 rounded-xl bg-sky-500/10 py-1 text-[11px] font-bold text-sky-600 hover:bg-sky-500/20 dark:text-sky-400"
+                          className="mt-3 flex h-7 w-full items-center justify-center gap-1 rounded-lg bg-[#FF5A1F]/15 text-[11px] font-extrabold text-[#FF5A1F] transition hover:bg-[#FF5A1F]/25"
                         >
                           <Share2 className="h-3 w-3" />
-                          {t.shareButton}
+                          <span>{t.shareButton}</span>
                         </button>
+                      ) : (
+                        <div className="mt-3 h-7 flex items-center text-[10px] font-semibold text-[#6B6864] dark:text-[#BFC2C7]">
+                          Tap to add
+                        </div>
                       )}
                     </div>
                   );
@@ -858,13 +908,13 @@ export function VaultDashboard() {
             {/* 3. SEARCH & CATEGORY FILTER TABS */}
             <section className="space-y-3">
               <div className="relative">
-                <Search className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" />
+                <Search className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-[#6B6864] dark:text-[#BFC2C7]" />
                 <input
                   type="search"
                   value={searchQuery}
                   onChange={(e) => setSearchQuery(e.target.value)}
                   placeholder={t.searchPlaceholder}
-                  className="w-full rounded-2xl border border-slate-200 bg-white py-3 pl-10 pr-4 text-sm outline-none transition focus:border-sky-500 focus:ring-2 focus:ring-sky-500/20 dark:border-slate-800 dark:bg-slate-900"
+                  className="h-11 w-full rounded-xl border border-[#E6E3DD] bg-white pl-10 pr-4 text-sm outline-none transition focus:border-[#FF5A1F] dark:border-white/10 dark:bg-[#161618]"
                 />
               </div>
 
@@ -880,8 +930,8 @@ export function VaultDashboard() {
                       onClick={() => setSelectedCategory(cat)}
                       className={`shrink-0 rounded-full px-3.5 py-1.5 text-xs font-bold transition ${
                         active
-                          ? "bg-slate-900 text-white dark:bg-sky-500 dark:text-slate-950"
-                          : "bg-white text-slate-600 ring-1 ring-slate-200 hover:bg-slate-100 dark:bg-slate-900 dark:text-slate-300 dark:ring-slate-800"
+                          ? "bg-[#FF5A1F] text-[#161311]"
+                          : "border border-[#E6E3DD] bg-white text-[#6B6864] hover:border-[#FF5A1F]/40 dark:border-white/10 dark:bg-[#161618] dark:text-[#BFC2C7]"
                       }`}
                     >
                       {label} ({categoryCounts[cat] || 0})
@@ -892,56 +942,38 @@ export function VaultDashboard() {
             </section>
 
             {/* 4. DOCUMENT LIST */}
-            <section aria-labelledby="vault-docs-heading" className="space-y-2.5">
-              <div className="flex items-center justify-between">
+            <section aria-labelledby="vault-docs-heading" className="space-y-3">
+              <div className="flex items-center justify-between gap-2">
                 <h2
                   id="vault-docs-heading"
-                  className="text-xs font-extrabold uppercase tracking-wider text-slate-500 dark:text-slate-400"
+                  className="text-[11px] font-extrabold uppercase tracking-[0.14em] text-[#6B6864] dark:text-[#BFC2C7]"
                 >
                   {t.offlineVaultHeading} ({filteredDocuments.length})
                 </h2>
-                <div className="flex items-center gap-2">
-                  <button
-                    type="button"
-                    onClick={() => cameraInputRef.current?.click()}
-                    className="inline-flex items-center gap-1 rounded-xl bg-slate-200/80 px-2.5 py-1 text-[11px] font-bold text-slate-700 hover:bg-slate-300/70 dark:bg-slate-800 dark:text-slate-200"
-                  >
-                    <Camera className="h-3.5 w-3.5" />
-                    {t.cameraButton}
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() => fileInputRef.current?.click()}
-                    className="inline-flex items-center gap-1 rounded-xl bg-sky-500 px-2.5 py-1 text-[11px] font-bold text-white hover:bg-sky-400"
-                  >
-                    <Upload className="h-3.5 w-3.5" />
-                    {t.uploadButton}
-                  </button>
-                </div>
               </div>
 
               {loading ? (
-                <div className="rounded-2xl border border-slate-200 bg-white p-8 text-center text-xs text-slate-500 dark:border-slate-800 dark:bg-slate-900">
+                <div className="rounded-xl border border-[#E6E3DD] bg-white p-8 text-center text-xs text-[#6B6864] dark:border-white/10 dark:bg-[#161618] dark:text-[#BFC2C7]">
                   {t.loadingVault}
                 </div>
               ) : filteredDocuments.length === 0 ? (
-                <div className="rounded-3xl border border-dashed border-slate-300 bg-white/70 p-8 text-center dark:border-slate-700 dark:bg-slate-900/50">
-                  <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-2xl bg-sky-500/15 text-sky-500">
+                <div className="rounded-2xl border border-dashed border-[#D3D0CB] bg-white/70 p-8 text-center dark:border-white/15 dark:bg-[#161618]/60">
+                  <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-xl bg-[#FF5A1F]/15 text-[#FF5A1F]">
                     <Sparkles className="h-6 w-6" />
                   </div>
-                  <h3 className="mt-3 text-sm font-bold">
+                  <h3 className="font-display mt-3.5 text-base font-extrabold">
                     {documents.length === 0
                       ? t.emptyVaultTitle
                       : "No matching documents"}
                   </h3>
-                  <p className="mx-auto mt-1 max-w-xs text-xs text-slate-500 dark:text-slate-400">
+                  <p className="mx-auto mt-1.5 max-w-sm text-xs leading-relaxed text-[#6B6864] dark:text-[#BFC2C7]">
                     {t.emptyVaultDesc}
                   </p>
-                  <div className="mt-4 flex flex-wrap items-center justify-center gap-2">
+                  <div className="mt-5 flex flex-wrap items-center justify-center gap-2.5">
                     <button
                       type="button"
                       onClick={() => fileInputRef.current?.click()}
-                      className="inline-flex items-center gap-1.5 rounded-xl bg-sky-500 px-4 py-2.5 text-xs font-bold text-white shadow-md shadow-sky-500/20"
+                      className="inline-flex h-10 items-center gap-1.5 rounded-xl bg-[#FF5A1F] px-4 text-xs font-extrabold text-[#161311] shadow-[0_8px_20px_rgba(255,90,31,0.28)] hover:bg-[#FF7548]"
                     >
                       <Upload className="h-4 w-4" />
                       {t.addFirstDoc}
@@ -950,7 +982,7 @@ export function VaultDashboard() {
                       <button
                         type="button"
                         onClick={handleLoadDemoDocs}
-                        className="inline-flex items-center gap-1.5 rounded-xl border border-slate-200 bg-white px-4 py-2.5 text-xs font-bold text-slate-700 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200"
+                        className="inline-flex h-10 items-center gap-1.5 rounded-xl border border-[#E6E3DD] bg-white px-4 text-xs font-bold text-[#171718] hover:border-[#FF5A1F]/40 dark:border-white/15 dark:bg-[#0F0F10] dark:text-[#F2F2F2]"
                       >
                         {t.loadDemoDocs}
                       </button>
@@ -958,7 +990,7 @@ export function VaultDashboard() {
                   </div>
                 </div>
               ) : (
-                <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+                <div className="grid grid-cols-1 gap-3.5 sm:grid-cols-2 items-stretch">
                   {filteredDocuments.map((doc) => {
                     const Icon = CATEGORY_ICONS[doc.category] || FileText;
                     const urgency = getUrgencyLevel(doc.expiryDate);
@@ -967,7 +999,7 @@ export function VaultDashboard() {
                     return (
                       <article
                         key={doc.id}
-                        className="group flex flex-col justify-between rounded-2xl border border-slate-200/90 bg-white p-4 shadow-xs transition hover:border-sky-300 dark:border-slate-800 dark:bg-slate-900 dark:hover:border-sky-800"
+                        className="yawmatic-card-glow group flex h-full flex-col justify-between rounded-xl border border-[#E6E3DD] bg-white p-4 transition hover:border-[#FF5A1F]/45 dark:border-white/10 dark:bg-[#161618]"
                       >
                         <div className="flex items-start gap-3">
                           <button
@@ -980,10 +1012,10 @@ export function VaultDashboard() {
                               <img
                                 src={doc.thumbnailDataUrl}
                                 alt={doc.title}
-                                className="h-12 w-12 rounded-xl object-cover ring-1 ring-slate-200 dark:ring-slate-700"
+                                className="h-12 w-12 rounded-lg object-cover ring-1 ring-black/10 dark:ring-white/10"
                               />
                             ) : (
-                              <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-slate-100 text-sky-600 dark:bg-slate-800 dark:text-sky-400">
+                              <div className="flex h-12 w-12 items-center justify-center rounded-lg bg-[#FF5A1F]/12 text-[#FF5A1F]">
                                 <Icon className="h-6 w-6" />
                               </div>
                             )}
@@ -995,22 +1027,22 @@ export function VaultDashboard() {
                               onClick={() => setViewingDoc(doc)}
                               className="block w-full text-left"
                             >
-                              <h3 className="truncate text-sm font-bold group-hover:text-sky-600 dark:group-hover:text-sky-400">
+                              <h3 className="font-display truncate text-sm font-extrabold tracking-tight group-hover:text-[#FF5A1F]">
                                 {doc.title}
                               </h3>
                             </button>
-                            <div className="mt-0.5 flex flex-wrap items-center gap-1.5 text-[11px] text-slate-500 dark:text-slate-400">
+                            <div className="mt-1 flex flex-wrap items-center gap-1.5 text-[11px] text-[#6B6864] dark:text-[#BFC2C7]">
                               <span>{t.categories[doc.category]}</span>
                               {doc.quickPinSlot && (
-                                <span className="rounded bg-indigo-500/15 px-1.5 py-0.2 font-bold uppercase text-indigo-600 dark:text-indigo-400">
+                                <span className="rounded bg-[#FF5A1F]/15 px-1.5 py-0.5 text-[10px] font-extrabold uppercase text-[#FF5A1F]">
                                   {doc.quickPinSlot}
                                 </span>
                               )}
-                              <span className="inline-flex items-center gap-0.5 text-[10px] text-slate-400">
+                              <span className="inline-flex items-center gap-0.5 text-[10px] opacity-80">
                                 {doc.parsedBy === "gemini" ? (
-                                  <Sparkles className="h-2.5 w-2.5 text-sky-400" />
+                                  <Sparkles className="h-2.5 w-2.5 text-[#FF5A1F]" />
                                 ) : (
-                                  <Cpu className="h-2.5 w-2.5 text-emerald-400" />
+                                  <Cpu className="h-2.5 w-2.5 text-emerald-500" />
                                 )}
                                 {doc.parsedBy === "gemini" ? "AI" : "Local"}
                               </span>
@@ -1018,28 +1050,28 @@ export function VaultDashboard() {
                           </div>
                         </div>
 
-                        <div className="mt-3 flex items-center justify-between gap-2 border-t border-slate-100 pt-2.5 dark:border-slate-800/80">
+                        <div className="mt-3.5 flex items-center justify-between gap-2 border-t border-[#E6E3DD] pt-3 dark:border-white/10">
                           <span
-                            className={`inline-flex items-center rounded-full px-2 py-0.5 text-[11px] font-bold ${
+                            className={`inline-flex items-center rounded-full px-2.5 py-0.5 text-[11px] font-bold ${
                               urgency === "expired" || urgency === "critical"
-                                ? "bg-rose-500/15 text-rose-600 dark:text-rose-400"
+                                ? "bg-rose-500/15 text-rose-500"
                                 : urgency === "warning"
-                                  ? "bg-amber-500/15 text-amber-700 dark:text-amber-300"
+                                  ? "bg-[#FF5A1F]/15 text-[#FF5A1F]"
                                   : urgency === "safe"
-                                    ? "bg-emerald-500/15 text-emerald-700 dark:text-emerald-300"
-                                    : "bg-slate-100 text-slate-500 dark:bg-slate-800 dark:text-slate-400"
+                                    ? "bg-emerald-500/15 text-emerald-500"
+                                    : "bg-black/5 text-[#6B6864] dark:bg-white/10 dark:text-[#BFC2C7]"
                             }`}
                           >
                             {formatCountdownLabel(doc.expiryDate)}
                           </span>
 
-                          <div className="flex items-center gap-1.5">
+                          <div className="flex shrink-0 items-center gap-1.5">
                             {renewCta && (
                               <a
                                 href={renewCta.url}
                                 target="_blank"
                                 rel="noopener noreferrer"
-                                className="inline-flex items-center gap-1 rounded-lg bg-amber-500/15 px-2 py-1 text-[11px] font-bold text-amber-700 hover:bg-amber-500/25 dark:text-amber-300"
+                                className="inline-flex h-7 items-center gap-1 rounded-lg bg-[#FF5A1F] px-2.5 text-[11px] font-extrabold text-[#161311] hover:bg-[#FF7548]"
                               >
                                 {t.renewShort}
                                 <ExternalLink className="h-2.5 w-2.5" />
@@ -1049,7 +1081,7 @@ export function VaultDashboard() {
                               type="button"
                               onClick={() => shareVaultDocument(doc, "native")}
                               aria-label={`Share ${doc.title}`}
-                              className="rounded-lg bg-slate-100 p-1.5 text-slate-600 hover:bg-slate-200 dark:bg-slate-800 dark:text-slate-300"
+                              className="flex h-7 w-7 items-center justify-center rounded-lg border border-[#E6E3DD] text-[#6B6864] hover:border-[#FF5A1F]/40 hover:text-[#FF5A1F] dark:border-white/10 dark:text-[#BFC2C7]"
                             >
                               <Share2 className="h-3.5 w-3.5" />
                             </button>
@@ -1065,26 +1097,26 @@ export function VaultDashboard() {
         ) : (
           /* REMINDERS TAB VIEW */
           <section className="space-y-4">
-            <div className="rounded-3xl border border-slate-200 bg-white p-5 shadow-xs dark:border-slate-800 dark:bg-slate-900">
+            <div className="yawmatic-card-glow rounded-xl border border-[#E6E3DD] bg-white p-5 dark:border-white/10 dark:bg-[#161618]">
               <div className="flex items-start justify-between gap-3">
                 <div>
-                  <h2 className="text-base font-extrabold">
+                  <h2 className="font-display text-base font-extrabold tracking-tight">
                     {t.remindersTitle}
                   </h2>
-                  <p className="mt-0.5 text-xs text-slate-500 dark:text-slate-400">
+                  <p className="mt-0.5 text-xs text-[#6B6864] dark:text-[#BFC2C7]">
                     {t.remindersSubtitle}
                   </p>
                 </div>
-                <BellRing className="h-6 w-6 shrink-0 text-amber-500" />
+                <BellRing className="h-6 w-6 shrink-0 text-[#FF5A1F]" />
               </div>
 
-              <div className="mt-4 flex flex-wrap items-center justify-between gap-2 rounded-2xl bg-slate-50 p-3.5 dark:bg-slate-800/70">
+              <div className="mt-4 flex flex-wrap items-center justify-between gap-2.5 rounded-xl border border-[#E6E3DD] bg-[#F8F7F5] p-3.5 dark:border-white/10 dark:bg-[#0F0F10]">
                 <div className="flex items-center gap-2 text-xs font-semibold">
                   <span
                     className={`h-2.5 w-2.5 rounded-full ${
                       pushSubscribed || settings.notificationsEnabled
                         ? "bg-emerald-500"
-                        : "bg-amber-500"
+                        : "bg-[#FF5A1F]"
                     }`}
                   />
                   <span>
@@ -1098,7 +1130,7 @@ export function VaultDashboard() {
                     <button
                       type="button"
                       onClick={handleEnablePushFromUi}
-                      className="rounded-xl bg-sky-500 px-3 py-1.5 text-xs font-bold text-white"
+                      className="rounded-lg bg-[#FF5A1F] px-3 py-1.5 text-xs font-extrabold text-[#161311] hover:bg-[#FF7548]"
                     >
                       {t.enablePushBtn}
                     </button>
@@ -1106,7 +1138,7 @@ export function VaultDashboard() {
                   <button
                     type="button"
                     onClick={handleSendTestPush}
-                    className="rounded-xl bg-slate-200 px-3 py-1.5 text-xs font-bold text-slate-700 hover:bg-slate-300 dark:bg-slate-700 dark:text-slate-100"
+                    className="rounded-lg border border-[#E6E3DD] bg-white px-3 py-1.5 text-xs font-bold hover:border-[#FF5A1F]/40 dark:border-white/15 dark:bg-[#161618]"
                   >
                     {t.testPushBtn}
                   </button>
@@ -1115,7 +1147,7 @@ export function VaultDashboard() {
             </div>
 
             {scheduledDocs.length === 0 ? (
-              <div className="rounded-3xl border border-dashed border-slate-300 bg-white/70 p-8 text-center text-xs text-slate-500 dark:border-slate-700 dark:bg-slate-900/50">
+              <div className="rounded-xl border border-dashed border-[#D3D0CB] bg-white/70 p-8 text-center text-xs text-[#6B6864] dark:border-white/15 dark:bg-[#161618]/50 dark:text-[#BFC2C7]">
                 {t.noScheduledReminders}
               </div>
             ) : (
@@ -1126,25 +1158,25 @@ export function VaultDashboard() {
                     <div
                       key={doc.id}
                       onClick={() => setViewingDoc(doc)}
-                      className="cursor-pointer rounded-2xl border border-slate-200 bg-white p-4 transition hover:border-sky-300 dark:border-slate-800 dark:bg-slate-900"
+                      className="cursor-pointer rounded-xl border border-[#E6E3DD] bg-white p-4 transition hover:border-[#FF5A1F]/45 dark:border-white/10 dark:bg-[#161618]"
                     >
                       <div className="flex items-center justify-between gap-2">
-                        <h3 className="truncate text-sm font-bold">
+                        <h3 className="font-display truncate text-sm font-extrabold">
                           {doc.title}
                         </h3>
                         <span
                           className={`shrink-0 rounded-full px-2.5 py-0.5 text-[11px] font-bold ${
                             urgency === "expired" || urgency === "critical"
-                              ? "bg-rose-500/15 text-rose-600 dark:text-rose-400"
+                              ? "bg-rose-500/15 text-rose-500"
                               : urgency === "warning"
-                                ? "bg-amber-500/15 text-amber-700 dark:text-amber-300"
-                                : "bg-emerald-500/15 text-emerald-700 dark:text-emerald-300"
+                                ? "bg-[#FF5A1F]/15 text-[#FF5A1F]"
+                                : "bg-emerald-500/15 text-emerald-500"
                           }`}
                         >
                           {formatCountdownLabel(doc.expiryDate)}
                         </span>
                       </div>
-                      <p className="mt-1 text-xs text-slate-500 dark:text-slate-400">
+                      <p className="mt-1 text-xs text-[#6B6864] dark:text-[#BFC2C7]">
                         {formatReadableDate(doc.expiryDate)} •{" "}
                         {t.categories[doc.category]}
                       </p>
@@ -1152,10 +1184,10 @@ export function VaultDashboard() {
                         {doc.reminders.map((rule) => (
                           <span
                             key={rule.offsetDays}
-                            className={`rounded-lg px-2 py-1 text-[10px] font-semibold ${
+                            className={`rounded-lg px-2.5 py-1 text-[10px] font-bold ${
                               rule.enabled
-                                ? "bg-sky-500/10 text-sky-700 dark:text-sky-300"
-                                : "bg-slate-100 text-slate-400 line-through dark:bg-slate-800"
+                                ? "bg-[#FF5A1F]/12 text-[#FF5A1F]"
+                                : "bg-black/5 text-[#6B6864] line-through dark:bg-white/10 dark:text-[#BFC2C7]"
                             }`}
                           >
                             {rule.offsetDays === 7
@@ -1175,38 +1207,37 @@ export function VaultDashboard() {
           </section>
         )}
 
-        {/* Zero-Cost Monetization Slot + Legal Links Footer */}
-        <div className="pt-2 space-y-3">
+        {/* Zero-Cost Monetization Slot + Official Yawmatic Footer */}
+        <div className="space-y-4 pt-2">
           <AdBannerSlot inline />
-          <footer className="flex flex-wrap items-center justify-center gap-4 pb-2 text-[11px] font-medium text-slate-400">
-            <Link href="/about" className="hover:text-sky-500">
-              {t.legal.about}
-            </Link>
-            <span>•</span>
-            <Link href="/privacy" className="hover:text-sky-500">
-              {t.legal.privacy}
-            </Link>
-            <span>•</span>
-            <Link href="/terms" className="hover:text-sky-500">
-              {t.legal.terms}
-            </Link>
+          <footer className="flex flex-col items-center justify-between gap-2 border-t border-[#E6E3DD] py-4 text-[11px] font-semibold text-[#6B6864] dark:border-white/10 dark:text-[#BFC2C7] sm:flex-row">
+            <span>Made with care by YAWMATIC • keep.yawmatic.online</span>
+            <div className="flex flex-wrap items-center gap-4">
+              <Link href="/about" className="hover:text-[#FF5A1F]">
+                {t.legal.about}
+              </Link>
+              <Link href="/privacy" className="hover:text-[#FF5A1F]">
+                {t.legal.privacy}
+              </Link>
+              <Link href="/terms" className="hover:text-[#FF5A1F]">
+                {t.legal.terms}
+              </Link>
+            </div>
           </footer>
         </div>
       </main>
 
-      {/* Native-Feel Bottom Tab Bar (Vault, + Scan/Upload, Reminders, Settings) */}
+      {/* Native-Feel Bottom Tab Bar */}
       <nav
         aria-label="Primary bottom navigation"
-        className="fixed bottom-0 inset-x-0 z-30 border-t border-slate-200/90 bg-white/95 backdrop-blur-lg dark:border-slate-800/90 dark:bg-[#0D1322]/95 pb-safe"
+        className="fixed bottom-0 inset-x-0 z-30 border-t border-white/10 bg-[#0F0F10]/95 text-[#BFC2C7] backdrop-blur-lg pb-safe"
       >
-        <div className="mx-auto grid max-w-3xl grid-cols-4 items-center px-2 py-1.5">
+        <div className="mx-auto grid max-w-4xl grid-cols-4 items-center px-2 py-1.5">
           <button
             type="button"
             onClick={() => setActiveTab("vault")}
             className={`flex flex-col items-center gap-0.5 rounded-xl py-1.5 text-[11px] font-bold transition ${
-              activeTab === "vault"
-                ? "text-sky-600 dark:text-sky-400"
-                : "text-slate-500 dark:text-slate-400"
+              activeTab === "vault" ? "text-[#FF5A1F]" : "text-[#BFC2C7]"
             }`}
           >
             <FolderLock className="h-5 w-5" />
@@ -1216,9 +1247,9 @@ export function VaultDashboard() {
           <button
             type="button"
             onClick={() => fileInputRef.current?.click()}
-            className="flex flex-col items-center gap-0.5 rounded-xl py-1 text-[11px] font-bold text-sky-600 dark:text-sky-400"
+            className="flex flex-col items-center gap-0.5 rounded-xl py-1 text-[11px] font-bold text-[#F2F2F2]"
           >
-            <span className="flex h-8 w-12 items-center justify-center rounded-2xl bg-gradient-to-r from-sky-500 to-indigo-600 text-white shadow-md shadow-sky-500/25">
+            <span className="flex h-8 w-12 items-center justify-center rounded-xl bg-[#FF5A1F] text-[#161311] shadow-[0_6px_16px_rgba(255,90,31,0.35)]">
               <Plus className="h-5 w-5" />
             </span>
             <span>{t.navScan}</span>
@@ -1228,15 +1259,13 @@ export function VaultDashboard() {
             type="button"
             onClick={() => setActiveTab("reminders")}
             className={`relative flex flex-col items-center gap-0.5 rounded-xl py-1.5 text-[11px] font-bold transition ${
-              activeTab === "reminders"
-                ? "text-sky-600 dark:text-sky-400"
-                : "text-slate-500 dark:text-slate-400"
+              activeTab === "reminders" ? "text-[#FF5A1F]" : "text-[#BFC2C7]"
             }`}
           >
             <div className="relative">
               <Bell className="h-5 w-5" />
               {urgentDocuments.length > 0 && (
-                <span className="absolute -right-1.5 -top-1 flex h-4 min-w-[16px] items-center justify-center rounded-full bg-rose-500 px-1 text-[9px] font-extrabold text-white">
+                <span className="absolute -right-1.5 -top-1 flex h-4 min-w-[16px] items-center justify-center rounded-full bg-[#FF5A1F] px-1 text-[9px] font-extrabold text-[#161311]">
                   {urgentDocuments.length}
                 </span>
               )}
@@ -1247,7 +1276,7 @@ export function VaultDashboard() {
           <button
             type="button"
             onClick={() => setSettingsOpen(true)}
-            className="flex flex-col items-center gap-0.5 rounded-xl py-1.5 text-[11px] font-bold text-slate-500 transition hover:text-slate-800 dark:text-slate-400 dark:hover:text-slate-200"
+            className="flex flex-col items-center gap-0.5 rounded-xl py-1.5 text-[11px] font-bold text-[#BFC2C7] transition hover:text-white"
           >
             <Settings className="h-5 w-5" />
             <span>{t.navSettings}</span>

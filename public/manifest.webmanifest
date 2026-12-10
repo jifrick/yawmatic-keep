@@ -1,17 +1,17 @@
 ﻿{
   "name": "YAWMATIC Keep",
-  "short_name": "YAWMATIC Keep",
-  "description": "Offline-first AI Document & Expiry Keeper with automatic expiry alerts.",
+  "short_name": "keep.",
+  "description": "Offline-first AI Document & Expiry Keeper by YAWMATIC.",
   "start_url": "/",
   "display": "standalone",
-  "background_color": "#090D16",
-  "theme_color": "#0EA5E9",
+  "background_color": "#0F0F10",
+  "theme_color": "#FF5A1F",
   "orientation": "portrait",
   "icons": [
     {
-      "src": "/icons/icon-192.svg",
+      "src": "/logo_y_only.png",
       "sizes": "192x192",
-      "type": "image/svg+xml",
+      "type": "image/png",
       "purpose": "any maskable"
     }
   ]

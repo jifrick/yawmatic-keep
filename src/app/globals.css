@@ -2,12 +2,59 @@
 
 @custom-variant dark (&:where(.dark, .dark *));
 
+:root {
+  --fire: #ff5a1f;
+  --glow: #ff6a00;
+  --ink: #0f0f10;
+  --mist: #bfc2c7;
+  --volt: #f2f2f2;
+  --paper: #f8f7f5;
+  --glass-border: rgba(255, 255, 255, 0.08);
+  --glass-border-hover: rgba(255, 90, 31, 0.3);
+}
+
 @layer base {
   html,
   body {
     -webkit-tap-highlight-color: transparent;
     overscroll-behavior-y: contain;
+    font-family: var(--font-sans), system-ui, sans-serif;
   }
+}
+
+.font-display {
+  font-family: var(--font-display), var(--font-sans), system-ui, sans-serif;
+}
+
+.yawmatic-spark {
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  flex-shrink: 0;
+  border-radius: 9999px;
+  background: #ff5a1f;
+  box-shadow: 0 0 0 4px rgba(255, 90, 31, 0.18);
+}
+
+.yawmatic-card-glow {
+  position: relative;
+  overflow: hidden;
+}
+
+.yawmatic-card-glow::after {
+  content: "";
+  position: absolute;
+  bottom: -68px;
+  right: -68px;
+  width: 170px;
+  height: 170px;
+  border-radius: 9999px;
+  background: radial-gradient(
+    circle,
+    rgba(255, 90, 31, 0.14) 0%,
+    rgba(255, 90, 31, 0) 70%
+  );
+  pointer-events: none;
 }
 
 .no-scrollbar::-webkit-scrollbar {

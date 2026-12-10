@@ -27,7 +27,7 @@ export function OnboardingModal({
   onEnableAlerts,
   onComplete,
 }: OnboardingModalProps) {
-  const [step, setStep] = useState(0); // 0, 1, 2 = 3 steps; 3 = notification prompt
+  const [step, setStep] = useState(0);
   const [alertsGranted, setAlertsGranted] = useState(false);
   const [requesting, setRequesting] = useState(false);
 
@@ -38,19 +38,19 @@ export function OnboardingModal({
   const steps = [
     {
       icon: Upload,
-      accent: "from-sky-500 to-cyan-500",
+      kicker: "01 / CAPTURE",
       title: t.onboarding.step1Title,
       desc: t.onboarding.step1Desc,
     },
     {
       icon: Sparkles,
-      accent: "from-indigo-500 to-violet-500",
+      kicker: "02 / AI EXTRACTION",
       title: t.onboarding.step2Title,
       desc: t.onboarding.step2Desc,
     },
     {
       icon: BellRing,
-      accent: "from-amber-500 to-rose-500",
+      kicker: "03 / AUTO ALERTS",
       title: t.onboarding.step3Title,
       desc: t.onboarding.step3Desc,
     },
@@ -70,44 +70,45 @@ export function OnboardingModal({
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex items-end sm:items-center justify-center bg-slate-950/80 p-0 sm:p-4 backdrop-blur-md">
-      <div className="w-full max-w-md rounded-t-3xl sm:rounded-3xl border border-slate-200 bg-white p-6 shadow-2xl dark:border-slate-800 dark:bg-slate-900 pb-safe">
+    <div className="fixed inset-0 z-50 flex items-end sm:items-center justify-center bg-black/80 p-0 sm:p-4 backdrop-blur-md">
+      <div className="yawmatic-card-glow w-full max-w-md rounded-t-2xl sm:rounded-2xl border border-white/10 bg-[#0F0F10] p-6 text-[#F2F2F2] shadow-2xl pb-safe">
         {/* Top bar: Language Toggle + Skip */}
         <div className="flex items-center justify-between">
           <button
             type="button"
             onClick={() => onChangeLang(lang === "en" ? "ml" : "en")}
-            className="inline-flex items-center gap-1.5 rounded-full bg-slate-100 px-3 py-1.5 text-xs font-bold text-slate-700 hover:bg-slate-200 dark:bg-slate-800 dark:text-slate-200"
+            className="inline-flex h-8 items-center gap-1.5 rounded-full border border-white/15 bg-white/5 px-3 text-xs font-bold text-[#F2F2F2] transition hover:border-[#FF5A1F]/50"
           >
-            <Languages className="h-3.5 w-3.5 text-sky-500" />
+            <Languages className="h-3.5 w-3.5 text-[#FF5A1F]" />
             {lang === "en" ? "മലയാളം" : "English"}
           </button>
 
           <button
             type="button"
             onClick={onComplete}
-            className="text-xs font-semibold text-slate-400 hover:text-slate-700 dark:hover:text-slate-200"
+            className="text-xs font-semibold text-[#BFC2C7] transition hover:text-[#FF5A1F]"
           >
             {t.onboarding.skip}
           </button>
         </div>
 
         {step < 3 ? (
-          <div className="mt-6 text-center">
+          <div className="mt-7 text-center">
             {(() => {
               const current = steps[step];
               const Icon = current.icon;
               return (
                 <>
-                  <div
-                    className={`mx-auto flex h-16 w-16 items-center justify-center rounded-3xl bg-gradient-to-br ${current.accent} text-white shadow-lg`}
-                  >
-                    <Icon className="h-8 w-8" />
+                  <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-xl border border-[#FF5A1F]/30 bg-[#FF5A1F]/15 text-[#FF5A1F]">
+                    <Icon className="h-7 w-7" />
                   </div>
-                  <h2 className="mt-5 text-lg font-extrabold tracking-tight">
+                  <p className="mt-4 text-[10px] font-extrabold uppercase tracking-[0.18em] text-[#FF5A1F]">
+                    {current.kicker}
+                  </p>
+                  <h2 className="font-display mt-2 text-xl font-extrabold tracking-tight">
                     {current.title}
                   </h2>
-                  <p className="mt-2 text-sm leading-relaxed text-slate-600 dark:text-slate-300">
+                  <p className="mt-2.5 text-sm leading-relaxed text-[#BFC2C7]">
                     {current.desc}
                   </p>
                 </>
@@ -119,21 +120,19 @@ export function OnboardingModal({
               {[0, 1, 2, 3].map((dot) => (
                 <span
                   key={dot}
-                  className={`h-2 rounded-full transition-all ${
-                    step === dot
-                      ? "w-6 bg-sky-500"
-                      : "w-2 bg-slate-200 dark:bg-slate-700"
+                  className={`h-1.5 rounded-full transition-all ${
+                    step === dot ? "w-6 bg-[#FF5A1F]" : "w-2 bg-white/15"
                   }`}
                 />
               ))}
             </div>
 
-            <div className="mt-6 flex items-center gap-2">
+            <div className="mt-6 flex items-center gap-2.5">
               {step > 0 && (
                 <button
                   type="button"
                   onClick={() => setStep((s) => s - 1)}
-                  className="rounded-2xl border border-slate-200 px-4 py-3 text-xs font-bold text-slate-600 dark:border-slate-700 dark:text-slate-300"
+                  className="rounded-xl border border-white/15 px-4 py-3 text-xs font-bold text-[#BFC2C7] transition hover:border-white/30"
                 >
                   {t.onboarding.back}
                 </button>
@@ -141,7 +140,7 @@ export function OnboardingModal({
               <button
                 type="button"
                 onClick={() => setStep((s) => s + 1)}
-                className="flex flex-1 items-center justify-center gap-1.5 rounded-2xl bg-gradient-to-r from-sky-500 to-indigo-600 py-3.5 text-sm font-bold text-white shadow-lg shadow-sky-500/25"
+                className="flex flex-1 items-center justify-center gap-1.5 rounded-xl bg-[#FF5A1F] py-3.5 text-sm font-extrabold text-[#161311] shadow-[0_10px_24px_rgba(255,90,31,0.28)] transition hover:bg-[#FF7548]"
               >
                 {t.onboarding.next}
                 <ChevronRight className="h-4 w-4" />
@@ -149,18 +148,21 @@ export function OnboardingModal({
             </div>
           </div>
         ) : (
-          <div className="mt-6 text-center">
-            <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-3xl bg-gradient-to-br from-emerald-500 to-sky-500 text-white shadow-lg">
+          <div className="mt-7 text-center">
+            <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-xl border border-[#FF5A1F]/30 bg-[#FF5A1F]/15 text-[#FF5A1F]">
               {alertsGranted ? (
-                <CheckCircle2 className="h-8 w-8" />
+                <CheckCircle2 className="h-7 w-7 text-emerald-400" />
               ) : (
-                <ShieldCheck className="h-8 w-8" />
+                <ShieldCheck className="h-7 w-7" />
               )}
             </div>
-            <h2 className="mt-5 text-lg font-extrabold tracking-tight">
+            <p className="mt-4 text-[10px] font-extrabold uppercase tracking-[0.18em] text-[#FF5A1F]">
+              04 / STAY READY
+            </p>
+            <h2 className="font-display mt-2 text-xl font-extrabold tracking-tight">
               {t.onboarding.notifyTitle}
             </h2>
-            <p className="mt-2 text-sm leading-relaxed text-slate-600 dark:text-slate-300">
+            <p className="mt-2.5 text-sm leading-relaxed text-[#BFC2C7]">
               {t.onboarding.notifyDesc}
             </p>
 
@@ -169,7 +171,7 @@ export function OnboardingModal({
                 type="button"
                 disabled={requesting || alertsGranted}
                 onClick={handleEnableNotifications}
-                className="flex w-full items-center justify-center gap-2 rounded-2xl bg-gradient-to-r from-amber-500 to-rose-500 px-4 py-3.5 text-sm font-bold text-white shadow-lg shadow-amber-500/25 disabled:opacity-70"
+                className="flex w-full items-center justify-center gap-2 rounded-xl bg-[#FF5A1F] px-4 py-3.5 text-sm font-extrabold text-[#161311] shadow-[0_10px_24px_rgba(255,90,31,0.28)] transition hover:bg-[#FF7548] disabled:opacity-70"
               >
                 <BellRing className="h-4 w-4" />
                 {alertsGranted
@@ -180,7 +182,7 @@ export function OnboardingModal({
               <button
                 type="button"
                 onClick={onComplete}
-                className="w-full rounded-2xl bg-slate-100 py-3 text-xs font-bold text-slate-700 hover:bg-slate-200 dark:bg-slate-800 dark:text-slate-200"
+                className="w-full rounded-xl border border-white/15 bg-white/5 py-3 text-xs font-bold text-[#F2F2F2] transition hover:border-white/30"
               >
                 {t.onboarding.finish}
               </button>

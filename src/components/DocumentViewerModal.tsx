@@ -112,20 +112,22 @@ export function DocumentViewerModal({
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex flex-col bg-slate-950/95 text-white backdrop-blur-md">
+    <div className="fixed inset-0 z-50 flex flex-col bg-[#0F0F10]/98 text-[#F2F2F2] backdrop-blur-md">
       {/* Top Action Bar */}
-      <header className="flex items-center justify-between border-b border-slate-800 px-4 py-3 pt-safe">
+      <header className="flex items-center justify-between border-b border-white/10 px-4 py-3 pt-safe">
         <div className="min-w-0 pr-3">
-          <h2 className="truncate text-base font-bold">{doc.title}</h2>
-          <div className="flex items-center gap-2 text-xs text-slate-400">
+          <h2 className="font-display truncate text-base font-extrabold tracking-tight">
+            {doc.title}
+          </h2>
+          <div className="mt-0.5 flex items-center gap-2 text-xs text-[#BFC2C7]">
             <span>{doc.category}</span>
             <span>•</span>
             <span
               className={
                 urgency === "expired" || urgency === "critical"
-                  ? "text-rose-400 font-semibold"
+                  ? "text-rose-400 font-bold"
                   : urgency === "warning"
-                    ? "text-amber-400 font-semibold"
+                    ? "text-[#FF5A1F] font-bold"
                     : "text-emerald-400"
               }
             >
@@ -136,7 +138,7 @@ export function DocumentViewerModal({
         <button
           type="button"
           onClick={onClose}
-          className="rounded-full bg-slate-800 p-2 text-slate-300 hover:bg-slate-700"
+          className="shrink-0 rounded-full border border-white/10 bg-[#161618] p-2 text-[#BFC2C7] hover:border-[#FF5A1F]/40 hover:text-white"
         >
           <X className="h-5 w-5" />
         </button>
@@ -149,24 +151,24 @@ export function DocumentViewerModal({
           <img
             src={objectUrl}
             alt={doc.title}
-            className="max-h-full max-w-full rounded-2xl object-contain shadow-2xl"
+            className="max-h-full max-w-full rounded-xl object-contain shadow-2xl"
           />
         ) : objectUrl && isPdf ? (
           <iframe
             src={objectUrl}
             title={doc.title}
-            className="h-full w-full max-w-3xl rounded-2xl bg-white"
+            className="h-full w-full max-w-3xl rounded-xl bg-white"
           />
         ) : (
-          <div className="max-w-md rounded-2xl border border-slate-800 bg-slate-900 p-6 text-center">
-            <p className="text-sm font-semibold">{doc.fileName}</p>
-            <p className="mt-2 text-xs text-slate-400 whitespace-pre-wrap">
+          <div className="max-w-md rounded-xl border border-white/10 bg-[#161618] p-6 text-center">
+            <p className="text-sm font-bold">{doc.fileName}</p>
+            <p className="mt-2 text-xs text-[#BFC2C7] whitespace-pre-wrap">
               {doc.extractedText || "Stored offline in IndexedDB."}
             </p>
             <button
               type="button"
               onClick={handleDownload}
-              className="mt-4 inline-flex items-center gap-2 rounded-xl bg-sky-500 px-4 py-2 text-xs font-bold text-white"
+              className="mt-4 inline-flex items-center gap-2 rounded-xl bg-[#FF5A1F] px-4 py-2 text-xs font-extrabold text-[#161311]"
             >
               <Download className="h-4 w-4" />
               Open / Download File
@@ -176,7 +178,7 @@ export function DocumentViewerModal({
       </div>
 
       {/* Bottom Controls Sheet */}
-      <footer className="border-t border-slate-800 bg-slate-900/95 px-4 py-3 pb-safe">
+      <footer className="border-t border-white/10 bg-[#161618] px-4 py-3 pb-safe">
         <div className="mx-auto max-w-2xl space-y-3">
           {/* Quick Expiry Editor + Quick Pin */}
           <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
@@ -186,7 +188,7 @@ export function DocumentViewerModal({
                   type="date"
                   value={dateInput}
                   onChange={(e) => setDateInput(e.target.value)}
-                  className="rounded-lg border border-slate-700 bg-slate-950 px-2.5 py-1 text-xs text-white"
+                  className="rounded-lg border border-white/15 bg-[#0F0F10] px-2.5 py-1 text-xs text-white"
                 />
                 <button
                   type="button"
@@ -194,7 +196,7 @@ export function DocumentViewerModal({
                     await onUpdateExpiry(doc.id, dateInput || null);
                     setEditingDate(false);
                   }}
-                  className="rounded-lg bg-sky-500 px-2.5 py-1 font-semibold text-white"
+                  className="rounded-lg bg-[#FF5A1F] px-2.5 py-1 font-extrabold text-[#161311]"
                 >
                   Save
                 </button>
@@ -203,15 +205,15 @@ export function DocumentViewerModal({
               <button
                 type="button"
                 onClick={() => setEditingDate(true)}
-                className="inline-flex items-center gap-1.5 rounded-lg bg-slate-800 px-2.5 py-1.5 text-slate-300 hover:bg-slate-700"
+                className="inline-flex items-center gap-1.5 rounded-lg border border-white/10 bg-[#0F0F10] px-2.5 py-1.5 text-[#BFC2C7] hover:border-[#FF5A1F]/40"
               >
-                <Calendar className="h-3.5 w-3.5 text-sky-400" />
+                <Calendar className="h-3.5 w-3.5 text-[#FF5A1F]" />
                 Expiry: {formatReadableDate(doc.expiryDate)} (Tap to edit)
               </button>
             )}
 
             <div className="flex items-center gap-1">
-              <Pin className="h-3.5 w-3.5 text-indigo-400 mr-1" />
+              <Pin className="h-3.5 w-3.5 text-[#FF5A1F] mr-1" />
               {(["rc", "license", "insurance"] as const).map((slot) => {
                 const active = doc.quickPinSlot === slot;
                 return (
@@ -219,10 +221,10 @@ export function DocumentViewerModal({
                     key={slot}
                     type="button"
                     onClick={() => onUpdateQuickPin(doc.id, active ? null : slot)}
-                    className={`rounded-lg px-2 py-1 text-[11px] font-semibold uppercase ${
+                    className={`rounded-lg px-2.5 py-1 text-[11px] font-extrabold uppercase transition ${
                       active
-                        ? "bg-indigo-500 text-white"
-                        : "bg-slate-800 text-slate-400 hover:text-white"
+                        ? "bg-[#FF5A1F] text-[#161311]"
+                        : "border border-white/10 bg-[#0F0F10] text-[#BFC2C7] hover:text-white"
                     }`}
                   >
                     {slot}
@@ -237,7 +239,7 @@ export function DocumentViewerModal({
             <button
               type="button"
               onClick={() => shareVaultDocument(doc, "native")}
-              className="flex-1 inline-flex items-center justify-center gap-1.5 rounded-xl bg-sky-500 px-3 py-2.5 text-xs font-bold text-white hover:bg-sky-400"
+              className="flex-1 inline-flex h-10 items-center justify-center gap-1.5 rounded-xl bg-[#FF5A1F] px-3 text-xs font-extrabold text-[#161311] hover:bg-[#FF7548]"
             >
               <Share2 className="h-4 w-4" />
               Share File
@@ -245,7 +247,7 @@ export function DocumentViewerModal({
             <button
               type="button"
               onClick={() => shareVaultDocument(doc, "whatsapp")}
-              className="inline-flex items-center justify-center gap-1.5 rounded-xl bg-emerald-600 px-3 py-2.5 text-xs font-bold text-white hover:bg-emerald-500"
+              className="inline-flex h-10 items-center justify-center gap-1.5 rounded-xl bg-emerald-600 px-3 text-xs font-bold text-white hover:bg-emerald-500"
             >
               <MessageCircle className="h-4 w-4" />
               WhatsApp
@@ -254,7 +256,7 @@ export function DocumentViewerModal({
               type="button"
               onClick={handleDownload}
               aria-label="Download file"
-              className="inline-flex items-center justify-center rounded-xl bg-slate-800 p-2.5 text-slate-200 hover:bg-slate-700"
+              className="inline-flex h-10 w-10 items-center justify-center rounded-xl border border-white/10 bg-[#0F0F10] text-[#F2F2F2] hover:border-[#FF5A1F]/40"
             >
               <Download className="h-4 w-4" />
             </button>
@@ -264,7 +266,7 @@ export function DocumentViewerModal({
                 href={renewCta.url}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center justify-center gap-1.5 rounded-xl bg-gradient-to-r from-amber-500 to-rose-500 px-3.5 py-2.5 text-xs font-bold text-white shadow-md"
+                className="inline-flex h-10 items-center justify-center gap-1.5 rounded-xl border border-[#FF5A1F]/40 bg-[#FF5A1F]/15 px-3.5 text-xs font-extrabold text-[#FF5A1F] hover:bg-[#FF5A1F]/25"
               >
                 {renewCta.label}
                 <ExternalLink className="h-3.5 w-3.5" />
@@ -278,7 +280,7 @@ export function DocumentViewerModal({
                   await onDelete(doc.id);
                   onClose();
                 }}
-                className="inline-flex items-center justify-center gap-1 rounded-xl bg-rose-600 px-3 py-2.5 text-xs font-bold text-white"
+                className="inline-flex h-10 items-center justify-center gap-1 rounded-xl bg-rose-600 px-3 text-xs font-bold text-white"
               >
                 Confirm Delete
               </button>
@@ -287,7 +289,7 @@ export function DocumentViewerModal({
                 type="button"
                 onClick={() => setConfirmDelete(true)}
                 aria-label="Delete document"
-                className="inline-flex items-center justify-center rounded-xl bg-slate-800 p-2.5 text-rose-400 hover:bg-rose-950"
+                className="inline-flex h-10 w-10 items-center justify-center rounded-xl border border-white/10 bg-[#0F0F10] text-rose-400 hover:bg-rose-950"
               >
                 <Trash2 className="h-4 w-4" />
               </button>

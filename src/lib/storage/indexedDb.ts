@@ -54,7 +54,7 @@ export const DEFAULT_SETTINGS: VaultSettings = {
   pinEnabled: false,
   pinHash: null,
   notificationsEnabled: false,
-  theme: "system",
+  theme: "dark",
   supabaseSyncEnabled: false,
   affiliateUrls: {
     vehicleInsurance:

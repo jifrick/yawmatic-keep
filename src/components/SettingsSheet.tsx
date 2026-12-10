@@ -141,19 +141,21 @@ export function SettingsSheet({
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex items-end sm:items-center justify-center bg-slate-950/75 p-0 sm:p-4 backdrop-blur-sm">
-      <div className="w-full max-w-lg rounded-t-3xl sm:rounded-3xl border border-slate-200 bg-white shadow-2xl dark:border-slate-800 dark:bg-slate-900 max-h-[90vh] overflow-y-auto pb-safe">
-        <div className="sticky top-0 z-10 flex items-center justify-between border-b border-slate-100 bg-white/95 px-5 py-4 backdrop-blur dark:border-slate-800 dark:bg-slate-900/95">
+    <div className="fixed inset-0 z-50 flex items-end sm:items-center justify-center bg-black/80 p-0 sm:p-4 backdrop-blur-sm">
+      <div className="w-full max-w-lg rounded-t-2xl sm:rounded-2xl border border-[#E6E3DD] bg-white shadow-2xl dark:border-white/10 dark:bg-[#161618] max-h-[90vh] overflow-y-auto pb-safe">
+        <div className="sticky top-0 z-10 flex items-center justify-between border-b border-[#E6E3DD] bg-white/95 px-5 py-4 backdrop-blur dark:border-white/10 dark:bg-[#161618]/95">
           <div>
-            <h2 className="text-base font-bold">{t.settings.title}</h2>
-            <p className="text-xs text-slate-500 dark:text-slate-400">
+            <h2 className="font-display text-base font-extrabold tracking-tight">
+              {t.settings.title}
+            </h2>
+            <p className="text-xs text-[#6B6864] dark:text-[#BFC2C7]">
               {t.settings.subtitle}
             </p>
           </div>
           <button
             type="button"
             onClick={onClose}
-            className="rounded-full p-2 text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800"
+            className="rounded-full p-2 text-[#6B6864] hover:bg-black/5 dark:text-[#BFC2C7] dark:hover:bg-white/10"
           >
             <X className="h-5 w-5" />
           </button>
@@ -161,12 +163,12 @@ export function SettingsSheet({
 
         <div className="space-y-5 p-5">
           {/* Local Storage Stats */}
-          <div className="flex items-center justify-between rounded-2xl bg-slate-100/80 p-3.5 dark:bg-slate-800/70">
-            <div className="flex items-center gap-3">
-              <Database className="h-5 w-5 text-sky-500" />
-              <div>
+          <div className="flex items-center justify-between gap-3 rounded-xl border border-[#E6E3DD] bg-[#F8F7F5] p-3.5 dark:border-white/10 dark:bg-[#0F0F10]">
+            <div className="flex items-center gap-3 min-w-0">
+              <Database className="h-5 w-5 shrink-0 text-[#FF5A1F]" />
+              <div className="min-w-0">
                 <p className="text-xs font-bold">{t.settings.localStorageTitle}</p>
-                <p className="text-[11px] text-slate-500 dark:text-slate-400">
+                <p className="text-[11px] text-[#6B6864] dark:text-[#BFC2C7]">
                   {documentCount} doc(s) •{" "}
                   {(storageBytes / (1024 * 1024)).toFixed(2)} MB
                 </p>
@@ -178,7 +180,7 @@ export function SettingsSheet({
                 await onLoadDemoDocs();
                 onClose();
               }}
-              className="inline-flex items-center gap-1 rounded-xl bg-sky-500/15 px-3 py-1.5 text-[11px] font-bold text-sky-600 hover:bg-sky-500/25 dark:text-sky-400"
+              className="inline-flex shrink-0 items-center gap-1 rounded-lg bg-[#FF5A1F]/15 px-3 py-1.5 text-[11px] font-extrabold text-[#FF5A1F] hover:bg-[#FF5A1F]/25"
             >
               <Sparkles className="h-3.5 w-3.5" />
               {t.settings.loadDemo}
@@ -187,8 +189,8 @@ export function SettingsSheet({
 
           {/* Language Switcher */}
           <div>
-            <p className="mb-2 flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-slate-500">
-              <Languages className="h-3.5 w-3.5 text-sky-500" />
+            <p className="mb-2 flex items-center gap-1.5 text-[11px] font-extrabold uppercase tracking-wider text-[#6B6864] dark:text-[#BFC2C7]">
+              <Languages className="h-3.5 w-3.5 text-[#FF5A1F]" />
               {t.settings.language}
             </p>
             <div className="grid grid-cols-2 gap-2">
@@ -197,8 +199,8 @@ export function SettingsSheet({
                 onClick={() => onChangeLang("en")}
                 className={`rounded-xl border py-2.5 text-xs font-bold transition ${
                   lang === "en"
-                    ? "border-sky-500 bg-sky-500/10 text-sky-600 dark:text-sky-400"
-                    : "border-slate-200 text-slate-600 dark:border-slate-700 dark:text-slate-300"
+                    ? "border-[#FF5A1F] bg-[#FF5A1F]/15 text-[#FF5A1F]"
+                    : "border-[#E6E3DD] text-[#6B6864] dark:border-white/10 dark:text-[#BFC2C7]"
                 }`}
               >
                 English
@@ -208,8 +210,8 @@ export function SettingsSheet({
                 onClick={() => onChangeLang("ml")}
                 className={`rounded-xl border py-2.5 text-xs font-bold transition ${
                   lang === "ml"
-                    ? "border-sky-500 bg-sky-500/10 text-sky-600 dark:text-sky-400"
-                    : "border-slate-200 text-slate-600 dark:border-slate-700 dark:text-slate-300"
+                    ? "border-[#FF5A1F] bg-[#FF5A1F]/15 text-[#FF5A1F]"
+                    : "border-[#E6E3DD] text-[#6B6864] dark:border-white/10 dark:text-[#BFC2C7]"
                 }`}
               >
                 മലയാളം (Malayalam)
@@ -219,15 +221,15 @@ export function SettingsSheet({
 
           {/* Theme Switcher */}
           <div>
-            <p className="mb-2 text-xs font-bold uppercase tracking-wider text-slate-500">
+            <p className="mb-2 text-[11px] font-extrabold uppercase tracking-wider text-[#6B6864] dark:text-[#BFC2C7]">
               {t.settings.appearance}
             </p>
             <div className="grid grid-cols-3 gap-2">
               {(
                 [
-                  { id: "system", label: t.settings.themeAuto, icon: Sparkles },
-                  { id: "light", label: t.settings.themeLight, icon: Sun },
                   { id: "dark", label: t.settings.themeDark, icon: Moon },
+                  { id: "light", label: t.settings.themeLight, icon: Sun },
+                  { id: "system", label: t.settings.themeAuto, icon: Sparkles },
                 ] as const
               ).map((item) => {
                 const Icon = item.icon;
@@ -237,10 +239,10 @@ export function SettingsSheet({
                     key={item.id}
                     type="button"
                     onClick={() => applyTheme(item.id)}
-                    className={`flex items-center justify-center gap-1.5 rounded-xl border py-2.5 text-xs font-semibold transition ${
+                    className={`flex items-center justify-center gap-1.5 rounded-xl border py-2.5 text-xs font-bold transition ${
                       active
-                        ? "border-sky-500 bg-sky-500/10 text-sky-600 dark:text-sky-400"
-                        : "border-slate-200 text-slate-600 dark:border-slate-700 dark:text-slate-300"
+                        ? "border-[#FF5A1F] bg-[#FF5A1F]/15 text-[#FF5A1F]"
+                        : "border-[#E6E3DD] text-[#6B6864] dark:border-white/10 dark:text-[#BFC2C7]"
                     }`}
                   >
                     <Icon className="h-3.5 w-3.5" />
@@ -252,13 +254,13 @@ export function SettingsSheet({
           </div>
 
           {/* 4-Digit App Lock */}
-          <div className="rounded-2xl border border-slate-200 p-4 dark:border-slate-800">
-            <div className="flex items-center justify-between">
-              <div className="flex items-center gap-2.5">
-                <Lock className="h-4 w-4 text-indigo-500" />
-                <div>
+          <div className="rounded-xl border border-[#E6E3DD] p-4 dark:border-white/10">
+            <div className="flex items-center justify-between gap-2">
+              <div className="flex items-center gap-2.5 min-w-0">
+                <Lock className="h-4 w-4 shrink-0 text-[#FF5A1F]" />
+                <div className="min-w-0">
                   <p className="text-sm font-bold">{t.settings.appLockTitle}</p>
-                  <p className="text-xs text-slate-500 dark:text-slate-400">
+                  <p className="text-xs text-[#6B6864] dark:text-[#BFC2C7]">
                     {settings.pinEnabled
                       ? t.settings.appLockActive
                       : t.settings.appLockInactive}
@@ -269,7 +271,7 @@ export function SettingsSheet({
                 <button
                   type="button"
                   onClick={handleDisablePin}
-                  className="rounded-xl bg-rose-500/15 px-3 py-1.5 text-xs font-bold text-rose-600 dark:text-rose-400"
+                  className="shrink-0 rounded-lg bg-rose-500/15 px-3 py-1.5 text-xs font-bold text-rose-500"
                 >
                   {t.settings.disable}
                 </button>
@@ -284,30 +286,30 @@ export function SettingsSheet({
                 value={pinDraft}
                 onChange={(e) => setPinDraft(e.target.value.replace(/\D/g, ""))}
                 placeholder="••••"
-                className="flex-1 rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-sm tracking-widest outline-none focus:border-indigo-500 dark:border-slate-700 dark:bg-slate-950"
+                className="h-10 flex-1 rounded-xl border border-[#E6E3DD] bg-[#F8F7F5] px-3 text-sm tracking-widest outline-none focus:border-[#FF5A1F] dark:border-white/10 dark:bg-[#0F0F10]"
               />
               <button
                 type="submit"
-                className="inline-flex items-center gap-1.5 rounded-xl bg-indigo-600 px-3.5 py-2 text-xs font-bold text-white hover:bg-indigo-500"
+                className="inline-flex h-10 items-center gap-1.5 rounded-xl bg-[#FF5A1F] px-3.5 text-xs font-extrabold text-[#161311] hover:bg-[#FF7548]"
               >
                 <KeyRound className="h-3.5 w-3.5" />
                 {settings.pinEnabled ? t.settings.change : t.settings.enable}
               </button>
             </form>
             {pinStatus && (
-              <p className="mt-2 text-xs font-medium text-sky-600 dark:text-sky-400">
+              <p className="mt-2 text-xs font-semibold text-[#FF5A1F]">
                 {pinStatus}
               </p>
             )}
           </div>
 
           {/* Reminder Notifications */}
-          <div className="flex items-center justify-between rounded-2xl border border-slate-200 p-4 dark:border-slate-800">
-            <div className="flex items-center gap-2.5">
-              <Bell className="h-4 w-4 text-amber-500" />
-              <div>
+          <div className="flex items-center justify-between gap-3 rounded-xl border border-[#E6E3DD] p-4 dark:border-white/10">
+            <div className="flex items-center gap-2.5 min-w-0">
+              <Bell className="h-4 w-4 shrink-0 text-[#FF5A1F]" />
+              <div className="min-w-0">
                 <p className="text-sm font-bold">{t.settings.alertsTitle}</p>
-                <p className="text-xs text-slate-500 dark:text-slate-400">
+                <p className="text-xs text-[#6B6864] dark:text-[#BFC2C7]">
                   {t.settings.alertsDesc}
                 </p>
               </div>
@@ -315,10 +317,10 @@ export function SettingsSheet({
             <button
               type="button"
               onClick={handleToggleNotifications}
-              className={`rounded-xl px-3.5 py-1.5 text-xs font-bold transition ${
+              className={`shrink-0 rounded-lg px-3.5 py-1.5 text-xs font-bold transition ${
                 settings.notificationsEnabled
-                  ? "bg-emerald-500/15 text-emerald-600 dark:text-emerald-400"
-                  : "bg-slate-200 text-slate-700 dark:bg-slate-800 dark:text-slate-300"
+                  ? "bg-emerald-500/15 text-emerald-500"
+                  : "bg-[#FF5A1F] text-[#161311]"
               }`}
             >
               {settings.notificationsEnabled
@@ -328,12 +330,12 @@ export function SettingsSheet({
           </div>
 
           {/* Google OAuth + Supabase Metadata Sync */}
-          <div className="rounded-2xl border border-slate-200 p-4 dark:border-slate-800">
+          <div className="rounded-xl border border-[#E6E3DD] p-4 dark:border-white/10">
             <div className="flex items-center gap-2.5">
-              <Cloud className="h-4 w-4 text-sky-500" />
+              <Cloud className="h-4 w-4 shrink-0 text-[#FF5A1F]" />
               <div>
                 <p className="text-sm font-bold">{t.settings.googleSyncTitle}</p>
-                <p className="text-xs text-slate-500 dark:text-slate-400">
+                <p className="text-xs text-[#6B6864] dark:text-[#BFC2C7]">
                   {t.settings.googleSyncDesc}
                 </p>
               </div>
@@ -344,13 +346,13 @@ export function SettingsSheet({
                 {userEmail ? (
                   <>
                     <div className="flex items-center justify-between rounded-xl bg-emerald-500/10 px-3 py-2 text-xs">
-                      <span className="truncate font-semibold text-emerald-700 dark:text-emerald-300">
+                      <span className="truncate font-semibold text-emerald-600 dark:text-emerald-400">
                         {t.settings.signedInAs}: {userEmail}
                       </span>
                       <button
                         type="button"
                         onClick={onSignOut}
-                        className="ml-2 inline-flex shrink-0 items-center gap-1 font-bold text-rose-600 dark:text-rose-400"
+                        className="ml-2 inline-flex shrink-0 items-center gap-1 font-bold text-rose-500"
                       >
                         <LogOut className="h-3.5 w-3.5" />
                         {t.settings.signOut}
@@ -360,7 +362,7 @@ export function SettingsSheet({
                       type="button"
                       onClick={handleSync}
                       disabled={syncing}
-                      className="w-full rounded-xl bg-sky-500 py-2.5 text-xs font-bold text-white hover:bg-sky-400 disabled:opacity-60"
+                      className="h-10 w-full rounded-xl bg-[#FF5A1F] text-xs font-extrabold text-[#161311] hover:bg-[#FF7548] disabled:opacity-60"
                     >
                       {syncing ? t.settings.syncing : t.settings.syncNow}
                     </button>
@@ -371,7 +373,7 @@ export function SettingsSheet({
                       type="button"
                       onClick={handleGoogleSignIn}
                       disabled={syncing}
-                      className="flex w-full items-center justify-center gap-2.5 rounded-xl border border-slate-200 bg-white py-2.5 text-xs font-bold text-slate-800 shadow-xs transition hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-800 dark:text-white dark:hover:bg-slate-700"
+                      className="flex h-10 w-full items-center justify-center gap-2.5 rounded-xl border border-[#E6E3DD] bg-[#F8F7F5] text-xs font-bold text-[#171718] transition hover:border-[#FF5A1F]/40 dark:border-white/15 dark:bg-[#0F0F10] dark:text-white"
                     >
                       <svg className="h-4 w-4" viewBox="0 0 24 24" aria-hidden="true">
                         <path
@@ -393,34 +395,34 @@ export function SettingsSheet({
                       </svg>
                       {t.settings.continueWithGoogle}
                     </button>
-                    <p className="text-[11px] text-slate-500 dark:text-slate-400">
+                    <p className="text-[11px] text-[#6B6864] dark:text-[#BFC2C7]">
                       {t.settings.guestModeHint}
                     </p>
                   </>
                 )}
 
                 {syncMessage && (
-                  <p className="text-xs text-slate-600 dark:text-slate-300">
+                  <p className="text-xs text-[#6B6864] dark:text-[#BFC2C7]">
                     {syncMessage}
                   </p>
                 )}
               </div>
             ) : (
-              <p className="mt-2 rounded-xl bg-slate-100 p-2.5 text-[11px] text-slate-600 dark:bg-slate-800/70 dark:text-slate-400">
+              <p className="mt-2 rounded-xl bg-[#F8F7F5] p-2.5 text-[11px] text-[#6B6864] dark:bg-[#0F0F10] dark:text-[#BFC2C7]">
                 Supabase env vars not configured.
               </p>
             )}
           </div>
 
           {/* Configurable Affiliate Renewal URLs */}
-          <div className="rounded-2xl border border-slate-200 p-4 dark:border-slate-800">
+          <div className="rounded-xl border border-[#E6E3DD] p-4 dark:border-white/10">
             <div className="mb-3 flex items-center gap-2">
-              <ExternalLink className="h-4 w-4 text-emerald-500" />
+              <ExternalLink className="h-4 w-4 text-[#FF5A1F]" />
               <p className="text-sm font-bold">{t.settings.affiliateTitle}</p>
             </div>
             <div className="space-y-2.5 text-xs">
               <div>
-                <label className="mb-1 block font-semibold text-slate-500">
+                <label className="mb-1 block font-semibold text-[#6B6864] dark:text-[#BFC2C7]">
                   {t.settings.vehicleAffiliateLabel}
                 </label>
                 <input
@@ -435,11 +437,11 @@ export function SettingsSheet({
                       },
                     })
                   }
-                  className="w-full rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 outline-none dark:border-slate-700 dark:bg-slate-950"
+                  className="h-10 w-full rounded-xl border border-[#E6E3DD] bg-[#F8F7F5] px-3 outline-none focus:border-[#FF5A1F] dark:border-white/10 dark:bg-[#0F0F10]"
                 />
               </div>
               <div>
-                <label className="mb-1 block font-semibold text-slate-500">
+                <label className="mb-1 block font-semibold text-[#6B6864] dark:text-[#BFC2C7]">
                   {t.settings.warrantyAffiliateLabel}
                 </label>
                 <input
@@ -454,18 +456,18 @@ export function SettingsSheet({
                       },
                     })
                   }
-                  className="w-full rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 outline-none dark:border-slate-700 dark:bg-slate-950"
+                  className="h-10 w-full rounded-xl border border-[#E6E3DD] bg-[#F8F7F5] px-3 outline-none focus:border-[#FF5A1F] dark:border-white/10 dark:bg-[#0F0F10]"
                 />
               </div>
             </div>
           </div>
 
           {/* AdSense-compliant Legal Links */}
-          <div className="border-t border-slate-100 pt-4 dark:border-slate-800">
-            <p className="mb-2 text-[11px] font-bold uppercase tracking-wider text-slate-400">
+          <div className="border-t border-[#E6E3DD] pt-4 dark:border-white/10">
+            <p className="mb-2 text-[11px] font-extrabold uppercase tracking-wider text-[#6B6864] dark:text-[#BFC2C7]">
               {t.settings.legalLinksLabel}
             </p>
-            <div className="flex flex-wrap gap-3 text-xs font-semibold text-sky-600 dark:text-sky-400">
+            <div className="flex flex-wrap gap-4 text-xs font-bold text-[#FF5A1F]">
               <Link href="/about" className="hover:underline">
                 {t.legal.about}
               </Link>
