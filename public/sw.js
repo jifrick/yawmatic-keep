@@ -1,11 +1,11 @@
-﻿const CACHE_NAME = "yawmatic-vault-shell-v2";
+﻿const CACHE_NAME = "yawmatic-keep-shell-v3";
 const APP_SHELL_URLS = [
   "/",
   "/privacy",
   "/terms",
   "/about",
   "/manifest.webmanifest",
-  "/icons/icon-192.svg",
+  "/logo_y_only.png",
 ];
 
 self.addEventListener("install", (event) => {
@@ -37,6 +37,26 @@ self.addEventListener("fetch", (event) => {
   const url = new URL(request.url);
   if (url.pathname.startsWith("/api/")) return;
 
+  // Network-first for HTML navigations so online users always receive latest deployments
+  if (
+    request.mode === "navigate" ||
+    request.headers.get("accept")?.includes("text/html")
+  ) {
+    event.respondWith(
+      fetch(request)
+        .then((response) => {
+          if (response.ok && url.origin === self.location.origin) {
+            const copy = response.clone();
+            caches.open(CACHE_NAME).then((cache) => cache.put(request, copy));
+          }
+          return response;
+        })
+        .catch(() => caches.match(request).then((c) => c || caches.match("/")))
+    );
+    return;
+  }
+
+  // Cache-first for static immutable assets with background network fallback
   event.respondWith(
     caches.match(request).then((cached) => {
       if (cached) return cached;
@@ -73,8 +93,8 @@ self.addEventListener("push", (event) => {
   event.waitUntil(
     self.registration.showNotification(payload.title, {
       body: payload.body,
-      icon: "/icons/icon-192.svg",
-      badge: "/icons/icon-192.svg",
+      icon: "/logo_y_only.png",
+      badge: "/logo_y_only.png",
       tag: payload.tag,
       renotify: true,
       data: { url: payload.url || "/" },
